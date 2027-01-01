@@ -26,6 +26,7 @@ reaching for the next button. So this presses it for me.
 | --- | --- |
 | Home Assistant OS or Supervised, with Music Assistant as an add-on (app) | [A. Home Assistant add-on](#a-home-assistant-add-on) |
 | Music Assistant in Docker (Linux, Raspberry Pi, NAS), or Home Assistant Container | [B. Docker Compose](#b-docker-compose) |
+| You manage Docker with Portainer | [B. With Portainer](#with-portainer) |
 | No Docker, or you want to run it from another computer | [C. Plain Python](#c-plain-python) |
 
 Run one MA Skip per Music Assistant server. If you have two servers, set it up on each.
@@ -70,6 +71,35 @@ create a `.env` file next to `docker-compose.yml` before the step above:
 ```
 MA_URL=http://192.168.x.x:8095
 ```
+
+You can also put the token in that `.env` file instead of running `add-token.sh`, then start with
+`docker compose up -d --build`:
+
+```
+MA_TOKEN=your-music-assistant-token
+```
+
+### With Portainer
+
+1. **Stacks → Add stack**, name it `ma-skip`, and choose **Repository**.
+2. **Repository URL:** `https://github.com/pankajsammal/ma-skip`. **Reference:** `refs/heads/main`.
+   **Compose path:** `docker-compose.yml`.
+3. Under **Environment variables**, add:
+
+   | Name | Value |
+   | --- | --- |
+   | `MA_TOKEN` | your Music Assistant token |
+   | `MA_URL` | only if Music Assistant is on another machine |
+   | `EXTRA_WORDS` | optional, for example `mix,karaoke` |
+   | `REMOVE_WORDS` | optional, for example `reverb` |
+
+4. **Deploy the stack**, then check the container log for `connected, watching all players`.
+
+To change a word or the token, edit the variables and update the stack. Anyone who can manage your
+Docker or Portainer can read these variables. If that matters, use the `config/token` file instead.
+
+If you already run MA Skip another way on that machine, stop it first: two copies would press
+"next" twice.
 
 ## C. Plain Python
 

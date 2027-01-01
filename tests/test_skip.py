@@ -88,7 +88,10 @@ with tempfile.TemporaryDirectory() as tmp:
     env = {"CONFIG_DIR": tmp, "OPTIONS_FILE": str(folder / "options.json")}
     empty = load_settings(env)
     assert empty["token"] == "" and empty["url"] == DEFAULT_URL + "/ws"
+    assert load_settings({**env, "MA_TOKEN": "from-env"})["token"] == "from-env"
     (folder / "token").write_text("from-file\n")
+    assert load_settings({**env, "MA_TOKEN": ""})["token"] == "from-file"
+    assert load_settings({**env, "MA_TOKEN": "from-env"})["token"] == "from-env"
     (folder / "my-words.txt").write_text("# mine\nkaraoke\n")
     got = load_settings({**env, "EXTRA_WORDS": "instrumental", "MA_URL": "http://ma:8095/"})
     assert got["token"] == "from-file" and got["url"] == "http://ma:8095/ws"

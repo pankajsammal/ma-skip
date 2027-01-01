@@ -3,6 +3,8 @@ services:
     build: ./ma_skip
     container_name: ma-skip
     environment:
+      # Your Music Assistant token. Leave empty to use the config/token file (add-token.sh).
+      MA_TOKEN: ${MA_TOKEN:-}
       # Change this if Music Assistant runs on another machine.
       MA_URL: ${MA_URL:-http://127.0.0.1:8095}
       # Comma-separated words of your own, as an alternative to config/my-words.txt.

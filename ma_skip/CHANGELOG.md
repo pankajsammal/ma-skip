@@ -1,3 +1,7 @@
+## 1.3.1
+
+- Docker Compose: the token can be given as `MA_TOKEN`, for Portainer and `.env` files.
+
 ## 1.3.0
 
 - Matching songs are skipped every time the queue reaches them, not only once.

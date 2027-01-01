@@ -1,0 +1,13 @@
+configuration:
+  token:
+    name: Music Assistant token (not a Home Assistant token)
+    description: >-
+      Create it inside Music Assistant: open Music Assistant, then Settings, then your Profile,
+      and add a long-lived access token. A token from your Home Assistant profile will be refused.
+  url:
+    name: Music Assistant address
+    description: Keep the default if Music Assistant is an add-on on this Home Assistant.
+  words:
+    name: Words to skip
+    description: >-
+      Delete a word to let those songs play, or add your own word or phrase in any language.

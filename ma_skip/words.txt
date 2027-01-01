@@ -1,0 +1,14 @@
+# Built-in list. Put your own words in my-words.txt instead.
+# One word per line (regular expressions). Matched as whole words, any case,
+# against the track title, version tag and album name.
+# After editing:  docker compose restart
+remix(?:ed|es)?
+lo[- ]?fi
+mash[- ]?up
+megamix
+dj[- ]mix
+slowed
+reverb
+sped[- ]?up
+nightcore
+8d(?: audio)?

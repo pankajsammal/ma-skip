@@ -1,0 +1,20 @@
+services:
+  ma-skip:
+    build: ./ma_skip
+    container_name: ma-skip
+    environment:
+      # Change this if Music Assistant runs on another machine.
+      MA_URL: ${MA_URL:-http://127.0.0.1:8095}
+      # Comma-separated words of your own, as an alternative to config/my-words.txt.
+      EXTRA_WORDS: ${EXTRA_WORDS:-}
+      # Built-in words you do not want skipped, or use config/remove-words.txt.
+      REMOVE_WORDS: ${REMOVE_WORDS:-}
+      CONFIG_DIR: /config
+    network_mode: host
+    volumes:
+      - ./config:/config:ro
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"

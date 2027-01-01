@@ -1,0 +1,5 @@
+# Copy this file to remove-words.txt and list built-in words you do NOT want skipped.
+# One per line. Spelling variants count: lofi also turns off lo-fi.
+#
+# remix
+# reverb

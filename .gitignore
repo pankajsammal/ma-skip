@@ -1,0 +1,7 @@
+config/token
+config/my-words.txt
+config/remove-words.txt
+token
+.env
+__pycache__/
+docker-compose.override.yml

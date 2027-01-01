@@ -1,0 +1,32 @@
+name: "MA Skip"
+version: "1.3.0"
+slug: ma_skip
+description: "Skips remix, lo-fi, mashup and other unofficial versions in Music Assistant"
+arch:
+  - aarch64
+  - amd64
+init: true
+startup: application
+boot: auto
+# Music Assistant listens on the host network, so 127.0.0.1 reaches it
+host_network: true
+options:
+  token: ""
+  url: "http://127.0.0.1:8095"
+  # every built-in word, so it can be seen and deleted in the Configuration tab
+  words:
+    - "remix"
+    - "lo-fi"
+    - "mashup"
+    - "megamix"
+    - "dj mix"
+    - "slowed"
+    - "reverb"
+    - "sped up"
+    - "nightcore"
+    - "8d"
+schema:
+  token: password
+  url: url
+  words:
+    - str

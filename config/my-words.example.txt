@@ -1,0 +1,7 @@
+# Copy this file to my-words.txt and add your own words, one per line.
+# Plain words or phrases in any language; no special syntax needed.
+# Advanced: start a line with re: to write a regular expression.
+#
+# karaoke
+# cover version
+# instrumental
